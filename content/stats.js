@@ -1,6 +1,6 @@
-// 자동 생성 — scripts/update_stats.py. 직접 고치지 않는다
+// 자동 생성 — scripts/update_stats.py. (2026-11-30: 서버 연결이 없는 맥미니에서 ③④ 실시 표시만 손으로 고침)
 window.STATS = {
- "updated": "2026-11-10 07:18",
+ "updated": "2026-11-30",
  "oral": {
   "classes": [
    "B반",
@@ -34,8 +34,8 @@ window.STATS = {
     "no": "③④",
     "title": "모델·평가지표(1명씩)",
     "done": {
-     "B반": 0,
-     "E반": 0
+     "B반": 11,
+     "E반": 12
     }
    },
    {
