@@ -25,7 +25,12 @@
     '@keyframes byeIris{0%{clip-path:circle(0% at 50% 60%)}100%{clip-path:circle(140% at 50% 60%)}}',
     '.slide.cur.bye-fx .bye-proj:not(.off) .yr{animation:byePop .6s cubic-bezier(.34,1.56,.64,1) .35s both}',
     '.slide.cur.bye-fx .bye-proj:not(.off) h2{animation:byePop .75s cubic-bezier(.34,1.56,.64,1) .5s both,byeBob ' + (2 * beat).toFixed(3) + 's ease-in-out 1.3s infinite}',
-    '.slide.cur.bye-fx .bye-proj:not(.off) p{animation:byePop .6s cubic-bezier(.34,1.56,.64,1) 2.2s both}',
+    '.slide.cur.bye-fx .bye-proj:not(.off) p{animation:byePop .6s cubic-bezier(.34,1.56,.64,1) 3.6s both}',
+    '.slide.cur.bye-fx .bye-proj:not(.off) .bye-card{animation:byeCard .8s cubic-bezier(.34,1.56,.64,1) .85s both,byeBob ' + (6 * beat).toFixed(3) + 's ease-in-out 1.7s infinite}',
+    '@keyframes byeCard{0%{transform:scale(.55) rotate(-5deg);opacity:0}100%{transform:none;opacity:1}}',
+    '.slide.cur.bye-fx .bye-proj:not(.off) .soon{animation:byeSlap .5s cubic-bezier(.34,1.56,.64,1) 1.65s both,byePulse ' + (2 * beat).toFixed(3) + 's ease-in-out 2.2s infinite}',
+    '@keyframes byeSlap{0%{transform:rotate(28deg) scale(2.4);opacity:0}100%{transform:rotate(8deg) scale(1);opacity:1}}',
+    '@keyframes byePulse{0%,100%{transform:rotate(8deg) scale(1)}50%{transform:rotate(8deg) scale(1.08)}}',
     '.bye-fx .bye-friends img{transform-origin:50% 100%}',
     '.slide.cur.bye-fx .bye-proj:not(.off) .bye-friends img{animation:byeIn .6s cubic-bezier(.34,1.56,.64,1) var(--in) both,byeHop ' + (2 * beat).toFixed(3) + 's cubic-bezier(.33,0,.4,1) var(--hop) infinite}',
     '@keyframes byeIn{0%{transform:translateY(160px) scale(.5);opacity:0}100%{transform:none;opacity:1}}',
@@ -34,7 +39,7 @@
     '.bye-fx .bye-note{position:absolute;bottom:-40px;font-style:normal;font-weight:800;opacity:0;pointer-events:none}',
     '.slide.cur.bye-fx.bye-play .bye-note{animation:byeNote 4.4s linear infinite}',
     '@keyframes byeNote{0%{transform:translate(0,0) rotate(-10deg);opacity:0}12%{opacity:.85}50%{transform:translate(18px,-260px) rotate(8deg)}88%{opacity:.6}100%{transform:translate(-6px,-520px) rotate(-6deg);opacity:0}}',
-    '@media (prefers-reduced-motion: reduce){.bye-fx .bye-c img,.bye-fx .bye-say,.bye-fx .bye-proj,.bye-fx .bye-proj *,.bye-fx .bye-note{animation:none !important}}'
+    '@media (prefers-reduced-motion: reduce){.bye-fx .bye-c img,.bye-fx .bye-say,.bye-fx .bye-proj,.bye-fx .bye-proj *,.bye-fx .bye-note{animation:none !important}.bye-fx .bye-card .soon{transform:rotate(8deg)}}'
   ].join('\n');
   document.head.appendChild(css);
 
@@ -49,8 +54,8 @@
   });
   // 친구들: 왼쪽부터 차례로 뛰어오르고(--in), 짝 · 홀이 반 박 어긋나게 통통(--hop)
   [].forEach.call(sec.querySelectorAll('.bye-friends img'), function (img, i) {
-    img.style.setProperty('--in', (0.7 + i * 0.09).toFixed(2) + 's');
-    img.style.setProperty('--hop', (1.45 + i * 0.09 + (i % 2) * beat).toFixed(2) + 's');
+    img.style.setProperty('--in', (2.1 + i * 0.09).toFixed(2) + 's');
+    img.style.setProperty('--hop', (2.85 + i * 0.09 + (i % 2) * beat).toFixed(2) + 's');
   });
 
   // 배경 음악

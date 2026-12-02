@@ -343,8 +343,8 @@
     notes: '다른 교과에서도 구술을 기록하고 피드백을 전하는 방식은 그대로 쓸 수 있습니다. 구술 앱과 서버, 받아 적기와 초안, log 형식, 세특 근거 모으기는 처음부터 과목과 무관하게 만들었습니다. 교과마다 바꾸는 것은 회차와 질문을 담은 루브릭 팩, 실습실 시나리오, 기록 매체입니다.\n카드 가운데의 파란 글이 그 교과에서 구술 인터뷰로 물을 질문의 예입니다. 정보는 코드가 틀린 것을 어떻게 알았는지, 과학은 통제한 변인과 그렇지 못한 변인을 묻습니다. 사회에서는 AI가 제시한 통계와 출처를 원문과 대조해 보게 합니다. 국어나 영어에서는 학생이 직접 고친 문단을 놓고 이야기할 수 있습니다. AI의 어떤 제안을 받아들이지 않았는지, 왜 자기 표현을 택했는지 들어 보는 겁니다.\n도입은 세 단계로 권합니다. 1단계 구술 기록은 구글 계정과 아이폰, 받아 적기용 키만 있으면 됩니다.' },
 
   { sec: '마무리', title: '인사', html: function () {
-    // 셋째 단계: QR 대신 '2027 두근두근 프로젝트' — 두근두근러닝 그림 모음(dugun-assets, CC BY-NC 4.0)의 무대 · 친구들
-    var F = [['chorong', 120], ['arong', 108], ['banjjak', 130], ['mongsil', 100], ['kokkok', 126], ['risong_pd', 168], ['dugeun', 156], ['doran', 110], ['semsem', 122], ['ttukttak', 104], ['jjaekkak', 126], ['salang', 118]];
+    // 셋째 단계: QR 대신 '2027 두근두근 프로젝트' — 가운데 '데이터가 흐르는 학교'(두근두근 생태계 그림) + COMING SOON, 무대 · 친구들은 두근두근러닝 그림 모음(dugun-assets, CC BY-NC 4.0)
+    var F = [['chorong', 112], ['arong', 100], ['banjjak', 122], ['mongsil', 94], ['kokkok', 118], ['risong_pd', 150], ['dugeun', 140], ['doran', 102], ['semsem', 114], ['ttukttak', 98], ['jjaekkak', 118], ['salang', 110]];
     return '' +
     '<div class="bye">' +
       '<div class="bye-stage">' +
@@ -353,6 +353,7 @@
       '</div>' +
       '<div class="bye-proj" data-s="3">' +
         '<div class="bye-proj-t"><span class="yr">2027</span><h2>두근두근 프로젝트</h2><p>감사합니다</p></div>' +
+        '<div class="bye-card"><img alt="데이터가 흐르는 학교 — 두근두근 생태계" src="assets/art/friends/data_school.webp"><span class="soon">COMING SOON</span></div>' +
         '<div class="bye-friends">' + F.map(function (f, i) { return '<img alt="" src="assets/art/friends/' + f[0] + '.webp" style="height:' + f[1] + 'px" data-i="' + i + '">'; }).join('') + '</div>' +
         '<small class="bye-credit">그림 · 음악: 두근두근러닝(greatsong) · CC BY-NC 4.0</small>' +
       '</div>' +
