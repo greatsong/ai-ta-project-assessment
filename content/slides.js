@@ -342,14 +342,21 @@
     '<div class="steps3" data-s="3"><span>도입 순서</span><b>1. 구술 기록</b><i>→</i><b>2. 피드백 전달</b><i>→</i><b>3. 통합 운영</b><small>1단계는 구글 계정, 아이폰, 받아 적기 키만 있으면 된다</small></div>'; },
     notes: '다른 교과에서도 구술을 기록하고 피드백을 전하는 방식은 그대로 쓸 수 있습니다. 구술 앱과 서버, 받아 적기와 초안, log 형식, 세특 근거 모으기는 처음부터 과목과 무관하게 만들었습니다. 교과마다 바꾸는 것은 회차와 질문을 담은 루브릭 팩, 실습실 시나리오, 기록 매체입니다.\n카드 가운데의 파란 글이 그 교과에서 구술 인터뷰로 물을 질문의 예입니다. 정보는 코드가 틀린 것을 어떻게 알았는지, 과학은 통제한 변인과 그렇지 못한 변인을 묻습니다. 사회에서는 AI가 제시한 통계와 출처를 원문과 대조해 보게 합니다. 국어나 영어에서는 학생이 직접 고친 문단을 놓고 이야기할 수 있습니다. AI의 어떤 제안을 받아들이지 않았는지, 왜 자기 표현을 택했는지 들어 보는 겁니다.\n도입은 세 단계로 권합니다. 1단계 구술 기록은 구글 계정과 아이폰, 받아 적기용 키만 있으면 됩니다.' },
 
-  { sec: '마무리', title: '인사', widget: 'qr', html: function () { return '' +
+  { sec: '마무리', title: '인사', html: function () {
+    // 셋째 단계: QR 대신 '2027 두근두근 프로젝트' — 두근두근러닝 그림 모음(dugun-assets, CC BY-NC 4.0)의 무대 · 친구들
+    var F = [['chorong', 120], ['arong', 108], ['banjjak', 130], ['mongsil', 100], ['kokkok', 126], ['risong_pd', 168], ['dugeun', 156], ['doran', 110], ['semsem', 122], ['ttukttak', 104], ['jjaekkak', 126], ['salang', 118]];
+    return '' +
     '<div class="bye">' +
       '<div class="bye-stage">' +
         '<div class="bye-c" data-s="1"><div class="bye-say t">내년에도 AI 중점학교는 선생님들의 <b>다양한 연구와 시도</b>를 지원하겠습니다.</div><img alt="" src="assets/art/case/risong.webp"><b>리송 쌤</b></div>' +
         '<div class="bye-c" data-s="2"><div class="bye-say s">관심 있는 선생님들의 <b>많은 참여</b>를 기다릴게요! 두근두근!</div><img alt="" src="assets/art/case/dugeun.webp"><b>두근이</b></div>' +
       '</div>' +
-      '<div class="bye-end" data-s="3"><h2>감사합니다</h2><div id="qrs"></div></div>' +
+      '<div class="bye-proj" data-s="3">' +
+        '<div class="bye-proj-t"><span class="yr">2027</span><h2>두근두근 프로젝트</h2><p>감사합니다</p></div>' +
+        '<div class="bye-friends">' + F.map(function (f, i) { return '<img alt="" src="assets/art/friends/' + f[0] + '.webp" style="height:' + f[1] + 'px" data-i="' + i + '">'; }).join('') + '</div>' +
+        '<small class="bye-credit">그림 · 음악: 두근두근러닝(greatsong) · CC BY-NC 4.0</small>' +
+      '</div>' +
     '</div>'; },
-    notes: '마지막 인사는 두근이와 함께 드리겠습니다.\n내년에도 AI 중점학교는 선생님들의 다양한 연구와 시도를 지원하겠습니다. 관심 있는 선생님들의 많은 참여를 기다리겠습니다.\n아래 QR 코드를 찍으시면 오늘 발표 자료와 검토 문서, 실습실을 바로 보실 수 있습니다. 감사합니다.' }
+    notes: '마지막 인사는 두근이와 함께 드리겠습니다.\n내년에도 AI 중점학교는 선생님들의 다양한 연구와 시도를 지원하겠습니다. 관심 있는 선생님들의 많은 참여를 기다리겠습니다.\n(→) 2027년, 두근두근 프로젝트로 이어집니다. 감사합니다.' }
   ];
 })();
