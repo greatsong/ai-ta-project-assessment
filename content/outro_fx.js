@@ -2,9 +2,11 @@
    배경으로 깔고, 두 캐릭터가 박자(108 BPM)에 맞춰 통통 튄다.
    - 음악: assets/audio/outro_marimba.m4a(43.6초, 스튜디오 kit/pipeline/outro_synth.py의 악기 · 악보로 6마디 × 3번 + 마침 화음).
      장에 들어오면 서서히 커지고, 장을 떠나면 서서히 줄어 멈춘다. 처음부터 이 장으로 바로 열어 소리가 막히면 첫 키 · 클릭에 다시 튼다.
-   - 움직임: 리송 쌤 · 두근이는 두 박(약 1.11초)마다 '통(키의 11%) · 통(5%)' 하고 눌렸다 늘어나며 튄다(서로 한 박 어긋나게).
-     튀는 높이를 키에 비례하게 잡아 휴대폰처럼 덱이 작게 줄어든 화면에서도 보인다. 말풍선 · '감사합니다'는 튕기듯 나타나고,
-     무대에는 음표가 떠오른다. 기기에서 '동작 줄이기'를 켜면 꾸밈 움직임은 멈추지만, 발표자가 원한 두 캐릭터의 통통은 그대로 둔다. */
+   - 움직임: 인사 무대에서는 지금 대사하는 캐릭터만 두 박(약 1.11초)마다 '통(키의 11%) · 통(5%)' 하고 눌렸다 늘어나며 튄다.
+     다음 캐릭터가 말하기 시작하면 앞 캐릭터는 하던 통통을 마저 끝내고 선다. 2027 무대에서는 리송 PD · 두근이가 등장하자마자
+     통 · 통 · 통 세 번(점점 낮게)만 튀고 선다. 튀는 높이는 키에 비례해 휴대폰처럼 덱이 작게 줄어든 화면에서도 보인다.
+     말풍선 · '감사합니다'는 튕기듯 나타나고, 무대에는 음표가 떠오른다. 기기에서 '동작 줄이기'를 켜면 꾸밈 움직임은 멈추지만,
+     발표자가 원한 두 캐릭터의 통통은 그대로 둔다. */
 (function () {
   var stage = document.getElementById('stage'); if (!stage) return;
   var sec = [].filter.call(stage.querySelectorAll('section.slide'), function (s) { return s.querySelector('.bye'); })[0];
@@ -27,17 +29,28 @@
       '83%{' + f(0, 0, .99, 1.01) + '}' +
       '100%{' + f(0, 0, 1, 1) + '}}';
   }
+  function hops(name, hs) {            // 등장 직후 몇 번만: hs = 차례로 튀는 높이(키의 %), 한 번에 한 박
+    var f = function (y, r, sx, sy, tf) { return 'transform:translateY(' + (-y) + '%) rotate(' + r + 'deg) scale(' + sx + ',' + sy + ')' + (tf ? ';' + tf : ''); };
+    var seg = 100 / hs.length, pc = function (x) { return x.toFixed(1) + '%'; }, out = '@keyframes ' + name + '{0%{' + f(0, 0, 1, 1) + '}';
+    hs.forEach(function (h, i) {
+      var o = i * seg, r = i % 2 ? 1.5 : -1.5;
+      out += pc(o + seg * .12) + '{' + f(0, 0, 1.05, .95) + '}' +
+             pc(o + seg * .28) + '{' + f(h * .3, r / 3, .97, 1.04, UP) + '}' +
+             pc(o + seg * .55) + '{' + f(h, r, 1, 1, DOWN) + '}' +
+             pc(o + seg * .85) + '{' + f(0, 0, 1.06, .94) + '}';
+    });
+    return out + '100%{' + f(0, 0, 1, 1) + '}}';
+  }
   var css = document.createElement('style');
   css.textContent = [
     '.bye-fx .bye-stage{position:relative;overflow:hidden}',
     '.bye-fx .bye-c img{transform-origin:50% 100%}',
     '.bye-fx .bye-say{margin-bottom:54px}',   // 크게 튀어 올라도 말풍선 꼬리에 닿지 않게(꼬리 끝과 쉴 때 48px)
-    '.slide.cur.bye-fx .bye-c:not(.off) img{animation:byeTong ' + (2 * beat).toFixed(3) + 's ease-in-out infinite}',
-    '.slide.cur.bye-fx .bye-c:nth-child(2):not(.off) img{animation-delay:' + beat.toFixed(3) + 's}',
+    '.slide.cur.bye-fx .bye-c.hop:not(.off) img{animation:byeTong ' + (2 * beat).toFixed(3) + 's ease-in-out infinite}',   // 대사하는 동안만(.hop은 아래 스크립트가 붙이고 뗌)
     tong('byeTong', 11, 5),     // 인사 무대(그림 300px): 약 33px · 15px
-    tong('byeTongS', 14, 6),    // 프로젝트 무대(그림 140~150px): 약 21px · 9px
+    hops('byeHop3', [14, 10, 6]),   // 2027 무대(그림 140~150px): 약 21 · 15 · 9px, 세 번만
     '.slide.cur.bye-fx .bye-c:not(.off) .bye-say{animation:byePop .65s cubic-bezier(.34,1.56,.64,1) both,byeBob ' + (4 * beat).toFixed(3) + 's ease-in-out .65s infinite}',
-    // 셋째 단계: 무대가 동그랗게 열리고, 2027 · 제목 · 감사합니다가 튕기듯, 친구들이 차례로 뛰어올라 박자에 맞춰 통통
+    // 셋째 단계: 무대가 동그랗게 열리고, 2027 · 제목 · 감사합니다가 튕기듯, 친구들이 차례로 뛰어오르고 리송 PD · 두근이는 등장하자마자 통 · 통 · 통
     '.slide.cur.bye-fx .bye-proj:not(.off){animation:byeIris .9s cubic-bezier(.2,.8,.2,1) both}',
     '@keyframes byeIris{0%{clip-path:circle(0% at 50% 60%)}100%{clip-path:circle(140% at 50% 60%)}}',
     '.slide.cur.bye-fx .bye-proj:not(.off) .yr{animation:byePop .6s cubic-bezier(.34,1.56,.64,1) .35s both}',
@@ -50,14 +63,14 @@
     '@keyframes byePulse{0%,100%{transform:rotate(8deg) scale(1)}50%{transform:rotate(8deg) scale(1.08)}}',
     '.bye-fx .bye-friends img{transform-origin:50% 100%}',
     '.slide.cur.bye-fx .bye-proj:not(.off) .bye-friends img{animation:byeIn .6s cubic-bezier(.34,1.56,.64,1) var(--in) both}',
-    '.slide.cur.bye-fx .bye-proj:not(.off) .bye-friends img.star{animation:byeIn .6s cubic-bezier(.34,1.56,.64,1) var(--in) both,byeTongS ' + (2 * beat).toFixed(3) + 's ease-in-out var(--hop) infinite}',
+    '.slide.cur.bye-fx .bye-proj:not(.off) .bye-friends img.star{animation:byeIn .55s cubic-bezier(.2,.8,.3,1) var(--in) both,byeHop3 ' + (3 * beat).toFixed(3) + 's linear var(--hop) 1}',
     '@keyframes byeIn{0%{transform:translateY(160px) scale(.5);opacity:0}100%{transform:none;opacity:1}}',
     '@keyframes byePop{0%{transform:scale(.3) translateY(24px);opacity:0}100%{transform:none;opacity:1}}',
     '@keyframes byeBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}',
     '.bye-fx .bye-note{position:absolute;bottom:-40px;font-style:normal;font-weight:800;opacity:0;pointer-events:none}',
     '.slide.cur.bye-fx.bye-play .bye-note{animation:byeNote 4.4s linear infinite}',
     '@keyframes byeNote{0%{transform:translate(0,0) rotate(-10deg);opacity:0}12%{opacity:.85}50%{transform:translate(18px,-260px) rotate(8deg)}88%{opacity:.6}100%{transform:translate(-6px,-520px) rotate(-6deg);opacity:0}}',
-    '@media (prefers-reduced-motion: reduce){.bye-fx .bye-say,.bye-fx .bye-proj,.bye-fx .bye-proj *:not(.star),.bye-fx .bye-note{animation:none !important}.slide.cur.bye-fx .bye-proj:not(.off) .bye-friends img.star{animation:byeTongS ' + (2 * beat).toFixed(3) + 's ease-in-out var(--hop) infinite !important}.bye-fx .bye-card .soon{transform:rotate(8deg)}}'
+    '@media (prefers-reduced-motion: reduce){.bye-fx .bye-say,.bye-fx .bye-proj,.bye-fx .bye-proj *:not(.star),.bye-fx .bye-note{animation:none !important}.slide.cur.bye-fx .bye-proj:not(.off) .bye-friends img.star{animation:byeHop3 ' + (3 * beat).toFixed(3) + 's linear var(--hop) 1 !important}.bye-fx .bye-card .soon{transform:rotate(8deg)}}'
   ].join('\n');
   document.head.appendChild(css);
 
@@ -70,12 +83,32 @@
       st.appendChild(i);
     });
   });
-  // 친구들: 왼쪽부터 차례로 뛰어올라 자리 잡고(--in), 리송 PD · 두근이만 한 박 어긋나게 통통(--hop)
-  var stars = 0;
+  // 친구들: 왼쪽부터 차례로 뛰어올라 자리 잡고(--in), 리송 PD · 두근이는 내려앉자마자 세 번 통통(--hop)
   [].forEach.call(sec.querySelectorAll('.bye-friends img'), function (img, i) {
-    img.style.setProperty('--in', (2.1 + i * 0.09).toFixed(2) + 's');
-    if (/risong_pd|dugeun/.test(img.getAttribute('src'))) { img.classList.add('star'); img.style.setProperty('--hop', (3.1 + stars++ * beat).toFixed(2) + 's'); }
+    var t = 2.1 + i * 0.09;
+    img.style.setProperty('--in', t.toFixed(2) + 's');
+    if (/risong_pd|dugeun/.test(img.getAttribute('src'))) { img.classList.add('star'); img.style.setProperty('--hop', (t + 0.5).toFixed(2) + 's'); }
   });
+
+  // 인사 무대: 가장 나중에 나온(지금 대사하는) 캐릭터만 .talk · .hop. 대사가 넘어가면 .talk만 떼고,
+  // .hop은 하던 통 · 통을 끝낸 순간(animationiteration) 떼어 공중에서 뚝 서지 않게 한다. 2027 무대가 열리면 아무도 말하지 않는다.
+  var cs = [].slice.call(sec.querySelectorAll('.bye-c')), projEl = sec.querySelector('.bye-proj');
+  function talk() {
+    var shown = cs.filter(function (c) { return !c.classList.contains('off'); });
+    var who = (projEl && !projEl.classList.contains('off')) ? null : shown[shown.length - 1];
+    cs.forEach(function (c) {
+      var on = c === who;
+      if (on && !c.classList.contains('talk')) c.classList.add('talk', 'hop');
+      if (!on && c.classList.contains('talk')) c.classList.remove('talk');
+      if (c.classList.contains('off') && c.classList.contains('hop')) c.classList.remove('hop');
+    });
+  }
+  cs.forEach(function (c) {
+    c.addEventListener('animationiteration', function (e) { if (e.animationName === 'byeTong' && !c.classList.contains('talk')) c.classList.remove('hop'); });
+    new MutationObserver(talk).observe(c, { attributes: true, attributeFilter: ['class'] });
+  });
+  if (projEl) new MutationObserver(talk).observe(projEl, { attributes: true, attributeFilter: ['class'] });
+  talk();
 
   // 배경 음악
   var AU = new Audio('assets/audio/outro_marimba.m4a'); AU.preload = 'auto';
