@@ -1,5 +1,5 @@
-/* 학생 사례 후보: E반 yeppi 팀(김민서 · 윤서희 · 정서진). 주소에 ?case=yeppi 를 붙이면 '학생 사례'(마루 이야기) 장들을 이 9장으로 바꾼다.
-   ?short 와 함께 써도 된다(이 9장은 모두 남는다). ?anon 이면 학생 이름 대신 '두근이'.
+/* 학생 사례 후보: E반 yeppi 팀(김민서 · 윤서희 · 정서진). 주소에 ?case=yeppi 를 붙이면 '학생 사례'(마루 이야기) 장들을 이 8장으로 바꾼다.
+   ?short 와 함께 써도 된다(이 8장은 모두 남는다). ?anon 이면 학생 이름 대신 '두근이'.
    근거: 구술 기록 시트(받아 적은 글), 구술 녹음, 팀 저장소 README · 이슈 #3, 커밋 기록, 팀 화이트보드(2026-12-02 정리).
    구술 장 원칙: 그림 + 학생의 말(필요하면 선생님의 말)만 큰 따옴표로. 정리 글은 넣지 않고 발표자 노트에 둔다.
    인용을 누르면 그 자리에서 그 말의 녹음이 나온다(다시 누르면 멈춤). 화이트보드를 누르면 설명 녹음과 자막.
@@ -24,7 +24,7 @@
     '.yq .yqq:hover{background:#f7f5ff;border-color:#e4defc}',
     '.yq .yqq.yq-on{background:#fff6cc;border-color:#ffe27a}',
     '.yq .yqq .who,.yq .w .who{display:inline-block;font-size:16px;font-weight:800;padding:2px 10px;border-radius:8px;margin-bottom:3px}',
-    '.yq .yqq.s .who,.yq .w .who{background:#e9f6df;color:#3d7a1c}.yq .yqq.t .who{background:#eeecff;color:var(--teacher)}',
+    '.yq .yqq.s .who{background:#e9f6df;color:#3d7a1c}.yq .yqq.t .who{background:#eeecff;color:var(--teacher)}.yq .w .who{background:#eef1f5;color:#57606a}',
     '.yq .yqq blockquote,.yq .w blockquote{margin:0;font-size:36px;line-height:1.36;font-weight:700;color:var(--ink);letter-spacing:-.01em;text-wrap:pretty}',
     '.yq .yqq.t blockquote{font-size:28px;font-weight:600;color:#4a4760}',
     '.yq .yqq .hl,.yq .w .hl{background:linear-gradient(transparent 58%,#ffe27a 58%)}',
@@ -72,25 +72,16 @@
     '<div class="cq" data-s="3">하루의 활동 패턴만으로 다음 날 수면 부족 여부를 정말 예측할 수 있는가?<small>팀 등록 때 적은 질문 · 10월 19일</small></div>'; },
     notes: '이번에는 세 학생이 함께한 팀의 6주를 따라가 보겠습니다. 실제 학생들의 이야기를 두근이가 대신 연기합니다. 그림은 상상이고, 화면의 말과 목소리는 모두 실제 기록입니다.\n팀의 질문은 하루의 활동 패턴만으로 다음 날 수면 부족을 예측할 수 있느냐였습니다.' },
 
-  { sec: '학생 사례', title: '고민 · yeppi', case: 'yeppi', html: function () { return '' +
-    ttl('하루의 활동 패턴만으로 다음 날 수면 부족 여부를 정말 예측할 수 있는가', '고민 · 10월', 's') +
-    '<div class="cs yq">' + pic('e2_connect.webp') +
-      '<div class="cs-rec">' +
-        w('README · ' + N('김민서'), '춤을 추는 활동이 <span class="hl">수면시간과 수면의 질에 어떤 영향을 미치는지</span> 알고 싶었다.') +
-        w('README · ' + N('정서진'), '학생들이 대부분 활동량도 많고 수면 시간도 중요하다고 생각했기 때문에 둘의 관계를 알고 싶었다.', ' data-s="1"') +
-      '</div></div>'; },
-    notes: '세 사람은 진로가 모두 달랐습니다. 생명과학, 화학, 간호, 춤. 그래서 데이터를 먼저 찾고, 셋의 관심을 엮을 수 있는 주제를 골랐습니다. 춤을 추는 학생은 춤이 잠에 어떤 영향을 주는지 궁금했다고 적었습니다.\n데이터는 캐글에 공개된 스마트워치 활동 · 수면 기록입니다(활동 33명 864행, 수면 24명 411행).' },
-
   { sec: '학생 사례', title: '첫 구술 · yeppi', case: 'yeppi', html: function () { return '' +
-    ttl('주제를 고른 이유와 다른 후보까지 답한 첫 구술', '① 팀 구술 · 10월 21일', 't') +
-    '<div class="cs yq">' + pic('e1_record.webp') +
+    ttl('다양한 친구들의 진로를 고려한 주제 선정', '① 팀 구술 · 10월 21일', 't') +
+    '<div class="cs yq">' + pic('e2_connect.webp') +
       '<div class="cs-rec">' +
         q('t', '선생님', '이 주제를 고른 이유는 뭐예요?', 'c1', 0) +
         q('s', '학생', '최대한 맞출 수 있는 부분이 뭘까 생각하다가 … <span class="hl">인체라는 그런 주제가 딱 떠올랐고</span>, 그거에 맞춰서 데이터를 찾았는데…', 'c1', 1) +
-        q('t', '선생님', '다른 데이터는 또 어떤 후보들이 있었어요?', 'c1', 2) +
-        q('s', '학생', '<span class="hl">카페인을 섭취한 뒤에</span> 다음 날에 뭐 활발하게 활동할 수 있는가.', 'c1', 3, 5) +
+        w('팀 README', '각자의 진로(생명과학 · 화학 · 간호 · 춤)를 효과적으로 엮을 수 있는 방법을 고민하며…') +
+        w('README · ' + N('김민서') + ' · 진로: 춤', '<span class="hl">춤을 추는 활동이</span> 수면시간과 수면의 질에 어떤 영향을 미치는지 알고 싶었다.') +
       '</div></div>'; },
-    notes: '첫 구술은 세 사람이 함께 답하는 팀 구술입니다. 주제를 고른 이유를 묻자, 최대한 맞출 수 있는 부분을 생각하다가 인체라는 주제가 떠올랐고 거기에 맞춰 데이터를 찾았다고 답했습니다. 다른 후보를 묻자, 카페인을 섭취한 다음 날의 활동을 예측하는 주제도 있었다고 했습니다.\n(인용을 누르면 그 말의 실제 녹음이 나옵니다. 다시 누르면 멈춤)\n같은 날 팅커비스가 다음 단계 가이드를 쓰고 제가 확인해 이슈로 올렸습니다. 수면 시간을 그래프로 그려 보고 수면 부족 기준을 팀원과 정하라는 내용이었고, 두 번째 구술에서 팀은 직접 그린 그래프를 띄워 놓고 답했습니다.' },
+    notes: '첫 구술은 세 사람이 함께 답하는 팀 구술입니다. 주제를 고른 이유를 묻자, 최대한 맞출 수 있는 부분을 생각하다가 인체라는 주제가 떠올랐고 거기에 맞춰 데이터를 찾았다고 답했습니다.\n(인용을 누르면 그 말의 실제 녹음이 나옵니다. 다시 누르면 멈춤)\n팀 README에는 세 사람의 진로가 생명과학, 화학, 간호, 춤으로 모두 달라 이것을 엮을 방법을 고민했다고 적었습니다. 춤이 진로인 학생은 춤을 추는 활동이 수면시간과 수면의 질에 어떤 영향을 주는지 알고 싶었다고 썼습니다. 데이터는 캐글에 공개된 스마트워치 활동 · 수면 기록입니다.\n같은 날 팅커비스가 다음 단계 가이드를 쓰고 제가 확인해 이슈로 올렸습니다. 수면 시간을 그래프로 그려 보고 수면 부족 기준을 팀원과 정하라는 내용이었고, 두 번째 구술에서 팀은 직접 그린 그래프를 띄워 놓고 답했습니다.' },
 
   { sec: '학생 사례', title: '두 번째 구술 · yeppi', case: 'yeppi', html: function () { return '' +
     ttl('경향을 찾지 못했다는 결과를 그대로 말한 두 번째 구술', '② 팀 구술 · 11월 2일', 't') +
