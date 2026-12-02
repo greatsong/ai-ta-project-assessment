@@ -15,10 +15,10 @@
   css.textContent = [
     '.bye-fx .bye-stage{position:relative;overflow:hidden}',
     '.bye-fx .bye-c img{transform-origin:50% 100%}',
-    '.bye-fx .bye-say{margin-bottom:40px}',   // 튀어 올라도 말풍선에 닿지 않게
-    '.slide.cur.bye-fx .bye-c:not(.off) img{animation:byeHop ' + (2 * beat).toFixed(3) + 's cubic-bezier(.33,0,.4,1) infinite}',
+    '.bye-fx .bye-say{margin-bottom:26px}',   // 튀어 올라도 말풍선에 닿지 않게
+    '.slide.cur.bye-fx .bye-c:not(.off) img{animation:byeTong ' + (2 * beat).toFixed(3) + 's ease-in-out infinite}',
     '.slide.cur.bye-fx .bye-c:nth-child(2):not(.off) img{animation-delay:' + beat.toFixed(3) + 's}',
-    '@keyframes byeHop{0%{transform:translateY(0) scale(1.06,.94)}14%{transform:translateY(0) scale(.97,1.04)}48%{transform:translateY(-26px) scale(.98,1.03)}82%{transform:translateY(0) scale(1.03,.97)}100%{transform:translateY(0) scale(1.06,.94)}}',
+    '@keyframes byeTong{0%{transform:translateY(0) scale(1.03,.97)}10%{transform:translateY(0) scale(.985,1.02)}28%{transform:translateY(-10px) rotate(-1.5deg)}46%{transform:translateY(0) scale(1.03,.97)}56%{transform:translateY(0) scale(.995,1.01)}68%{transform:translateY(-4px) rotate(1.5deg)}84%{transform:translateY(0) scale(1.015,.985)}100%{transform:translateY(0) scale(1.03,.97)}}',
     '.slide.cur.bye-fx .bye-c:not(.off) .bye-say{animation:byePop .65s cubic-bezier(.34,1.56,.64,1) both,byeBob ' + (4 * beat).toFixed(3) + 's ease-in-out .65s infinite}',
     // 셋째 단계: 무대가 동그랗게 열리고, 2027 · 제목 · 감사합니다가 튕기듯, 친구들이 차례로 뛰어올라 박자에 맞춰 통통
     '.slide.cur.bye-fx .bye-proj:not(.off){animation:byeIris .9s cubic-bezier(.2,.8,.2,1) both}',
@@ -32,7 +32,8 @@
     '@keyframes byeSlap{0%{transform:rotate(28deg) scale(2.4);opacity:0}100%{transform:rotate(8deg) scale(1);opacity:1}}',
     '@keyframes byePulse{0%,100%{transform:rotate(8deg) scale(1)}50%{transform:rotate(8deg) scale(1.08)}}',
     '.bye-fx .bye-friends img{transform-origin:50% 100%}',
-    '.slide.cur.bye-fx .bye-proj:not(.off) .bye-friends img{animation:byeIn .6s cubic-bezier(.34,1.56,.64,1) var(--in) both,byeHop ' + (2 * beat).toFixed(3) + 's cubic-bezier(.33,0,.4,1) var(--hop) infinite}',
+    '.slide.cur.bye-fx .bye-proj:not(.off) .bye-friends img{animation:byeIn .6s cubic-bezier(.34,1.56,.64,1) var(--in) both}',
+    '.slide.cur.bye-fx .bye-proj:not(.off) .bye-friends img.star{animation:byeIn .6s cubic-bezier(.34,1.56,.64,1) var(--in) both,byeTong ' + (2 * beat).toFixed(3) + 's ease-in-out var(--hop) infinite}',
     '@keyframes byeIn{0%{transform:translateY(160px) scale(.5);opacity:0}100%{transform:none;opacity:1}}',
     '@keyframes byePop{0%{transform:scale(.3) translateY(24px);opacity:0}100%{transform:none;opacity:1}}',
     '@keyframes byeBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}',
@@ -52,10 +53,11 @@
       st.appendChild(i);
     });
   });
-  // 친구들: 왼쪽부터 차례로 뛰어오르고(--in), 짝 · 홀이 반 박 어긋나게 통통(--hop)
+  // 친구들: 왼쪽부터 차례로 뛰어올라 자리 잡고(--in), 리송 PD · 두근이만 한 박 어긋나게 통통(--hop)
+  var stars = 0;
   [].forEach.call(sec.querySelectorAll('.bye-friends img'), function (img, i) {
     img.style.setProperty('--in', (2.1 + i * 0.09).toFixed(2) + 's');
-    img.style.setProperty('--hop', (2.85 + i * 0.09 + (i % 2) * beat).toFixed(2) + 's');
+    if (/risong_pd|dugeun/.test(img.getAttribute('src'))) { img.classList.add('star'); img.style.setProperty('--hop', (3.1 + stars++ * beat).toFixed(2) + 's'); }
   });
 
   // 배경 음악
