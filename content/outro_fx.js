@@ -2,8 +2,9 @@
    배경으로 깔고, 두 캐릭터가 박자(108 BPM)에 맞춰 통통 튄다.
    - 음악: assets/audio/outro_marimba.m4a(43.6초, 스튜디오 kit/pipeline/outro_synth.py의 악기 · 악보로 6마디 × 3번 + 마침 화음).
      장에 들어오면 서서히 커지고, 장을 떠나면 서서히 줄어 멈춘다. 처음부터 이 장으로 바로 열어 소리가 막히면 첫 키 · 클릭에 다시 튼다.
-   - 움직임: 캐릭터는 한 마디의 반(약 1.11초)마다 눌렸다 튀어 오르고(서로 반 박 어긋나게), 말풍선 · '감사합니다'는 튕기듯 나타난다.
-     무대에는 음표가 떠오른다. 움직임을 줄이는 설정이면 움직이지 않는다. */
+   - 움직임: 리송 쌤 · 두근이는 두 박(약 1.11초)마다 '통(키의 11%) · 통(5%)' 하고 눌렸다 늘어나며 튄다(서로 한 박 어긋나게).
+     튀는 높이를 키에 비례하게 잡아 휴대폰처럼 덱이 작게 줄어든 화면에서도 보인다. 말풍선 · '감사합니다'는 튕기듯 나타나고,
+     무대에는 음표가 떠오른다. 기기에서 '동작 줄이기'를 켜면 꾸밈 움직임은 멈추지만, 발표자가 원한 두 캐릭터의 통통은 그대로 둔다. */
 (function () {
   var stage = document.getElementById('stage'); if (!stage) return;
   var sec = [].filter.call(stage.querySelectorAll('section.slide'), function (s) { return s.querySelector('.bye'); })[0];
@@ -11,14 +12,30 @@
   sec.classList.add('bye-fx');
 
   var beat = 60 / 108;
+  var UP = 'animation-timing-function:cubic-bezier(.2,.7,.35,1)', DOWN = 'animation-timing-function:cubic-bezier(.55,0,.8,.35)';
+  function tong(name, big, small) {   // 큰 통 · 작은 통(키의 %), 눌렸다(scale 가로↑세로↓) 늘어나며(가로↓세로↑) 튄다
+    var f = function (y, r, sx, sy, tf) { return 'transform:translateY(' + (-y) + '%) rotate(' + r + 'deg) scale(' + sx + ',' + sy + ')' + (tf ? ';' + tf : ''); };
+    return '@keyframes ' + name + '{' +
+      '0%{' + f(0, 0, 1, 1) + '}' +
+      '7%{' + f(0, 0, 1.05, .95) + '}' +                 // 웅크리고
+      '13%{' + f(big * .3, -.5, .97, 1.04, UP) + '}' +     // 쭉 늘어나며 뛰어올라
+      '27%{' + f(big, -1.5, 1, 1, DOWN) + '}' +     // 꼭대기
+      '41%{' + f(0, 0, 1.06, .94) + '}' +                 // 통! 내려앉아 눌림
+      '49%{' + f(small * .3, .5, .98, 1.03, UP) + '}' +
+      '61%{' + f(small, 1.5, 1, 1, DOWN) + '}' +
+      '73%{' + f(0, 0, 1.04, .96) + '}' +                 // 통!
+      '83%{' + f(0, 0, .99, 1.01) + '}' +
+      '100%{' + f(0, 0, 1, 1) + '}}';
+  }
   var css = document.createElement('style');
   css.textContent = [
     '.bye-fx .bye-stage{position:relative;overflow:hidden}',
     '.bye-fx .bye-c img{transform-origin:50% 100%}',
-    '.bye-fx .bye-say{margin-bottom:26px}',   // 튀어 올라도 말풍선에 닿지 않게
+    '.bye-fx .bye-say{margin-bottom:54px}',   // 크게 튀어 올라도 말풍선 꼬리에 닿지 않게(꼬리 끝과 쉴 때 48px)
     '.slide.cur.bye-fx .bye-c:not(.off) img{animation:byeTong ' + (2 * beat).toFixed(3) + 's ease-in-out infinite}',
     '.slide.cur.bye-fx .bye-c:nth-child(2):not(.off) img{animation-delay:' + beat.toFixed(3) + 's}',
-    '@keyframes byeTong{0%{transform:translateY(0) scale(1.03,.97)}10%{transform:translateY(0) scale(.985,1.02)}28%{transform:translateY(-10px) rotate(-1.5deg)}46%{transform:translateY(0) scale(1.03,.97)}56%{transform:translateY(0) scale(.995,1.01)}68%{transform:translateY(-4px) rotate(1.5deg)}84%{transform:translateY(0) scale(1.015,.985)}100%{transform:translateY(0) scale(1.03,.97)}}',
+    tong('byeTong', 11, 5),     // 인사 무대(그림 300px): 약 33px · 15px
+    tong('byeTongS', 14, 6),    // 프로젝트 무대(그림 140~150px): 약 21px · 9px
     '.slide.cur.bye-fx .bye-c:not(.off) .bye-say{animation:byePop .65s cubic-bezier(.34,1.56,.64,1) both,byeBob ' + (4 * beat).toFixed(3) + 's ease-in-out .65s infinite}',
     // 셋째 단계: 무대가 동그랗게 열리고, 2027 · 제목 · 감사합니다가 튕기듯, 친구들이 차례로 뛰어올라 박자에 맞춰 통통
     '.slide.cur.bye-fx .bye-proj:not(.off){animation:byeIris .9s cubic-bezier(.2,.8,.2,1) both}',
@@ -33,14 +50,14 @@
     '@keyframes byePulse{0%,100%{transform:rotate(8deg) scale(1)}50%{transform:rotate(8deg) scale(1.08)}}',
     '.bye-fx .bye-friends img{transform-origin:50% 100%}',
     '.slide.cur.bye-fx .bye-proj:not(.off) .bye-friends img{animation:byeIn .6s cubic-bezier(.34,1.56,.64,1) var(--in) both}',
-    '.slide.cur.bye-fx .bye-proj:not(.off) .bye-friends img.star{animation:byeIn .6s cubic-bezier(.34,1.56,.64,1) var(--in) both,byeTong ' + (2 * beat).toFixed(3) + 's ease-in-out var(--hop) infinite}',
+    '.slide.cur.bye-fx .bye-proj:not(.off) .bye-friends img.star{animation:byeIn .6s cubic-bezier(.34,1.56,.64,1) var(--in) both,byeTongS ' + (2 * beat).toFixed(3) + 's ease-in-out var(--hop) infinite}',
     '@keyframes byeIn{0%{transform:translateY(160px) scale(.5);opacity:0}100%{transform:none;opacity:1}}',
     '@keyframes byePop{0%{transform:scale(.3) translateY(24px);opacity:0}100%{transform:none;opacity:1}}',
     '@keyframes byeBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}',
     '.bye-fx .bye-note{position:absolute;bottom:-40px;font-style:normal;font-weight:800;opacity:0;pointer-events:none}',
     '.slide.cur.bye-fx.bye-play .bye-note{animation:byeNote 4.4s linear infinite}',
     '@keyframes byeNote{0%{transform:translate(0,0) rotate(-10deg);opacity:0}12%{opacity:.85}50%{transform:translate(18px,-260px) rotate(8deg)}88%{opacity:.6}100%{transform:translate(-6px,-520px) rotate(-6deg);opacity:0}}',
-    '@media (prefers-reduced-motion: reduce){.bye-fx .bye-c img,.bye-fx .bye-say,.bye-fx .bye-proj,.bye-fx .bye-proj *,.bye-fx .bye-note{animation:none !important}.bye-fx .bye-card .soon{transform:rotate(8deg)}}'
+    '@media (prefers-reduced-motion: reduce){.bye-fx .bye-say,.bye-fx .bye-proj,.bye-fx .bye-proj *:not(.star),.bye-fx .bye-note{animation:none !important}.slide.cur.bye-fx .bye-proj:not(.off) .bye-friends img.star{animation:byeTongS ' + (2 * beat).toFixed(3) + 's ease-in-out var(--hop) infinite !important}.bye-fx .bye-card .soon{transform:rotate(8deg)}}'
   ].join('\n');
   document.head.appendChild(css);
 
