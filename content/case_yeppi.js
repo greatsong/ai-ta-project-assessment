@@ -2,7 +2,7 @@
    ?short 와 함께 써도 된다(이 8장은 모두 남는다). ?anon 이면 학생 이름 대신 '두근이'.
    근거: 구술 기록 시트(받아 적은 글), 구술 녹음, 팀 저장소 README · 이슈 #3, 커밋 기록, 팀 화이트보드(2026-12-02 정리).
    구술 장 원칙: 그림 + 학생의 말(필요하면 선생님의 말)만 큰 따옴표로. 정리 글은 넣지 않고 발표자 노트에 둔다.
-   인용을 누르면 그 자리에서 그 말의 녹음이 나온다(다시 누르면 멈춤). 화이트보드를 누르면 설명 녹음과 자막.
+   인용을 누르면 그 인용부터 같은 장의 인용이 차례로 녹음과 함께 이어진다(다시 누르면 멈춤). 화이트보드를 누르면 설명 녹음과 자막.
    녹음 클립(assets/case_yeppi/audio)은 인용한 대목만 잘라 이어 붙인 것. 줄 시각은 클립 안의 초. */
 (function () {
   if (!/[?&]case=yeppi\b/.test(location.search)) return;
@@ -26,7 +26,7 @@
     '.yq .yqq:hover{background:#f7f5ff;border-color:#e4defc}',
     '.yq .yqq.yq-on{background:#fffbea;border-color:#ffd84d;box-shadow:0 10px 28px rgba(224,168,0,.18)}',
     '.yq .cs-rec .yqq,.yq .cs-rec .w{transition:opacity .25s,background .2s,border-color .2s,box-shadow .2s}',
-    '.yq .cs-rec.yq-playing .yqq:not(.yq-on),.yq .cs-rec.yq-playing .w{opacity:.3}',
+    '.yq .cs-rec.yq-playing .yqq:not(.yq-on):not(.yq-done),.yq .cs-rec.yq-playing .w{opacity:.3}',
     '.yq .yqq.yq-on .hl{background:none}',
     '.yq .yqq.yq-on .wd,.wbone .sub .wd{color:#bdb9cc;transition:color .12s}',
     '.yq .yqq.yq-on .wd.said,.wbone .sub .wd.said{color:var(--ink)}.yq .yqq.t.yq-on .wd.said{color:#4a4760}',
@@ -207,21 +207,45 @@
     ws.forEach(function (w, i) { w.classList.toggle('said', i < c); w.classList.toggle('now', i === c); });
   }
   function subIdle(el) { var s = el.querySelector('.sub'); if (s) s.innerHTML = '<span class="ear">▶</span><span class="who">' + N('김민서') + ' · 11월 16일</span>'; }
+  // 한 번 누르면 그 인용부터 같은 장의 인용을 차례로 이어 재생한다(P.chain). 끝난 인용은 또렷하게 남고, 아직 안 나온 인용은 흐리게.
   function stop() {
     AU.pause(); cancelAnimationFrame(raf);
     if (P) {
-      P.el.classList.remove('yq-on'); var e = P.el.querySelector('.ear'); if (e) e.textContent = '▶';
-      P.el.querySelectorAll('.wd').forEach(function (w) { w.classList.remove('said', 'now'); });
-      var bq = P.el.querySelector('blockquote'); if (bq) bq._c = undefined;
+      (P.chain || [P.el]).forEach(function (el) {
+        el.classList.remove('yq-on', 'yq-done'); var e = el.querySelector('.ear'); if (e) e.textContent = '▶';
+        el.querySelectorAll('.wd').forEach(function (w) { w.classList.remove('said', 'now'); });
+        var bq = el.querySelector('blockquote'); if (bq) bq._c = undefined;
+      });
       var r = P.el.closest('.cs-rec'); if (r) r.classList.remove('yq-playing');
       if (P.el.classList.contains('wbone')) subIdle(P.el);
     }
     P = null;
   }
+  function load(k, from) {
+    var me = P, el = P.el; P.ready = false;
+    getClip(k).then(function (url) {
+      if (P !== me || P.el !== el) return;
+      var go = function () { if (P !== me || P.el !== el) return; try { AU.currentTime = from; } catch (x) {} AU.play().catch(function () {}); P.ready = true; cancelAnimationFrame(raf); tick(); };
+      if (AU.src !== url) { AU.src = url; AU.addEventListener('loadedmetadata', go, { once: true }); } else go();
+    }).catch(function () { stop(); });
+  }
+  function startQuote(el) {
+    var k = el.dataset.k, C = CLIPS[k], li = +el.dataset.li, to = el.dataset.to != null ? +el.dataset.to : li + 1;
+    var from = C.lines[li][3], end = to < C.lines.length ? C.lines[to][3] : C.dur + 1;
+    var cont = P.ready && P.k === k && Math.abs(from - P.to) < 0.35 && !AU.paused;   // 같은 클립에서 바로 이어지면 그대로 흘려보낸다
+    if (P.el && P.el !== el) { P.el.classList.remove('yq-on'); P.el.classList.add('yq-done'); var pe = P.el.querySelector('.ear'); if (pe) pe.textContent = '▶'; }
+    P.el = el; P.k = k; P.from = from; P.to = end; P.T = null;
+    el.classList.add('yq-on'); var e = el.querySelector('.ear'); if (e) e.textContent = '❚❚';
+    if (!cont) { AU.pause(); load(k, from); }
+  }
   function tick() {
     if (!P) return;
+    if (!P.ready) { raf = requestAnimationFrame(tick); return; }
     var t = AU.currentTime;
-    if (t >= P.to - 0.05 || AU.ended) { stop(); return; }
+    if (t >= P.to - 0.05 || AU.ended) {
+      if (P.chain && P.idx + 1 < P.chain.length) { P.idx++; startQuote(P.chain[P.idx]); if (!P.ready) { raf = requestAnimationFrame(tick); return; } }
+      else { stop(); return; }
+    }
     if (P.el.classList.contains('wbone')) {
       var L = CLIPS[P.k].lines, on = 0; for (var i = 0; i < L.length; i++) if (t >= L[i][3]) on = i;
       var sub = P.el.querySelector('.sub');
@@ -241,20 +265,18 @@
   }
   function play(el) {
     if (MUTE) return;
-    if (P && P.el === el) { stop(); return; }
+    if (P && (P.chain || [P.el]).indexOf(el) >= 0) { stop(); return; }   // 재생 중인 줄을 다시 누르면 멈춤
     stop();
     var k = el.dataset.k, C = CLIPS[k]; if (!C) return;
-    var wb = el.classList.contains('wbone');
-    var li = wb ? 0 : +el.dataset.li, to = wb ? C.lines.length : (el.dataset.to != null ? +el.dataset.to : li + 1);
-    P = { el: el, k: k, from: C.lines[li][3], to: to < C.lines.length ? C.lines[to][3] : C.dur + 1, on: -1, T: null };
-    el.classList.add('yq-on'); var e = el.querySelector('.ear'); if (e) e.textContent = '❚❚';
-    var r = el.closest('.cs-rec'); if (r) r.classList.add('yq-playing');
-    var me = P;
-    getClip(k).then(function (url) {
-      if (P !== me) return;
-      var go = function () { if (P !== me) return; try { AU.currentTime = me.from; } catch (x) {} AU.play().catch(function () {}); cancelAnimationFrame(raf); tick(); };
-      if (AU.src !== url) { AU.src = url; AU.addEventListener('loadedmetadata', go, { once: true }); } else go();
-    }).catch(function () { stop(); });
+    if (el.classList.contains('wbone')) {
+      P = { el: el, k: k, from: C.lines[0][3], to: C.dur + 1, on: -1, T: null, ready: false };
+      el.classList.add('yq-on'); load(k, P.from); return;
+    }
+    var all = [].slice.call(el.closest('.cs-rec').querySelectorAll('.yqq[data-k]'));
+    P = { chain: all.slice(all.indexOf(el)), idx: 0, el: null, ready: false };
+    P.chain.forEach(function (x) { getClip(x.dataset.k); });   // 이어질 클립을 미리 받아 둔다
+    el.closest('.cs-rec').classList.add('yq-playing');
+    startQuote(P.chain[0]);
   }
   stage.addEventListener('click', function (e) {
     var x = e.target.closest('.yqq[data-k], .wbone[data-k]'); if (!x) return;
