@@ -12,8 +12,6 @@
 
   // [역할 t·s, 이름, 말, 시작 초] · 만든 곳: scratchpad aud_scripts/clips.py
   var CLIPS = {"c1":{"dur":19.26,"lines":[["t","","이 주제를 고른 이유는 뭐예요?",0],["s","정서진","최대한 맞출 수 있는 부분이 뭘까 생각하다가, 그런 쪽으로 좀 해 보려고 하다가 인체라는 그런 주제가 딱 떠올랐고, 그거에 맞춰서 데이터를 찾았는데 이 데이터가 여러 면에서 활용하면 좋을 것 같아서",2.58]]},"c2":{"dur":45.87,"lines":[["t","","또 다른 그래프에서 좀 의미 있게 발견된 패턴 있었나요?",0.05],["s","학생","이 활동량을 고강도 활동이랑 중강도 활동, 그리고 저강도 활동 이렇게 세 개로 범주화해서 했는데요.",4.78],["s","학생","근데 … 활동량에 따른 수면 부족 비율이 일관되게 증가하거나 감소하는 그런 경향을 찾지 못했습니다.",14.34],["s","학생","사실은 선형으로만 볼 수 없는 그런 데이터가 아닌가라는 … 생각을 해 봤고,",27.95],["s","학생","그래서 이제 그 머신 러닝으로 분석을 할 때 좀 여러 가지를 다 고려할 수 있는 그런 걸로…",37.03]]},"sj":{"dur":18.75,"lines":[["t","","왜 로지스틱 회귀를 베이스라인으로 정했어요?",0],["s","정서진","AI가 추천해 줘서 확인했는데, 그 로지스틱 회귀가 이게 사실은 수치상으로 보면은 회귀 문제로도 볼 수도 있고 한다고 해서 회귀로 한번 해 보고 싶어서…",3.23]]},"ms":{"dur":14.91,"lines":[["t","","왜 베이스라인을 로지스틱 회귀로 했죠?",0],["s","김민서","분류 문제이니까 수치상으로 따졌을 때나 회귀로 따졌을 때 가장 적합하다고 생각한 게 로지스틱 회귀라서 선택했습니다.",3.73]]},"wb":{"dur":19.3,"lines":[["t","","랜덤 포레스트 원리와 하이퍼파라미터 설명해 주세요.",0],["s","김민서","랜덤 포레스트란 여러 개의 결정 트리를 무작위로 만들어 예측을 모은 뒤 결과를 나타내는 것이고요.",5.53],["s","김민서","하이퍼파라미터란 머신 러닝이 학습하기 전 사람이나 튜닝 기구가 미리 정하는 설정값입니다.",12.45]]},"fa":{"dur":24.5,"lines":[["s","정서진","원래는 여기서 피드백 반영한 게 있다면, 원래 저희가 선택했던 게 로지스틱 회귀였는데, 선생님 그 이슈에 나온 그걸 봤을 때",0],["s","정서진","여기 두 번째 보면은 ‘무엇을 베이스라인으로 소개하고 로지스틱 회귀는 어떤 자리를 둘까요?’라는 게 있는데",14.23]]},"fb":{"dur":31.45,"lines":[["t","","처음에 그거(로지스틱 회귀)를 베이스라인 한 이유는 뭐예요?",0],["s","정서진","그냥 베이스라인이라는 걸 잘 몰라 가지고 그냥 비교군이라고만 생각을 했었어서, 사실 쟤도 굉장히 괜찮은 비교 대상이 되지 않을까라고 생각해서 저걸 썼는데",4.17],["s","정서진","이 피드백을 보고 알아보면서, 베이스라인에 조금 더 개념 자체에 가까운 게 그냥 가장 많이 나온 걸 선택하는 다수 클래스라고 생각을 해서 저걸로 코드랑 이 내용을 싹 바꿨습니다.",18.31]]},"sh":{"dur":9.8,"lines":[["s","윤서희","저희가 랜덤 포레스트라는 분류를 골랐는데, 이 분류, 이 수치상으로 따져 봤을 때 회귀로도 따져 보고 싶어서 로지스틱 회귀를 골랐어요.",0.06]]}};
-  // 클립마다 받아 적은 낱말 [말, 시작 초, 끝 초](이 Mac에서 whisper로) · 재생할 때 화면 낱말과 맞춰 한 낱말씩 밝힌다
-  var CW = {"c1":[["이",0.0,0.58],["주제를",0.58,0.92],["고른",0.92,1.14],["이유는",1.14,1.44],["뭐예요?",1.44,1.68],["최대한",2.44,3.28],["맞출",3.28,3.64],["수",3.64,3.78],["있는",3.78,4.04],["부분이",4.04,4.48],["뭘까",4.48,4.88],["생각하다가",4.88,5.7],["그런",6.2,6.7],["쪽으로",6.7,7.34],["좀",7.34,7.62],["해보려고",7.62,8.36],["하다가",8.36,8.68],["인체라는",9.46,9.96],["주제가",11.4,11.9],["딱",11.9,12.06],["떠올랐고",12.06,12.68],["그거에",12.68,13.44],["맞춰서",13.44,13.92],["데이터를",13.92,14.44],["찾았는데",14.44,15.06],["이",15.06,15.92],["데이터가",15.92,16.42],["여러",17.1,17.6],["의미를",17.6,18.02],["활용하면",18.02,18.62],["좋을",18.62,18.76],["것",18.76,18.98],["같아서",18.98,19.24],["다른",19.24,19.92]],"c2":[["네.",0.64,1.14],["또",1.24,1.48],["다른",1.48,1.92],["그래프에서",1.92,2.42],["의미",2.42,2.86],["있게",2.86,2.96],["발견된",2.96,3.5],["패턴이",3.5,3.82],["있었나요?",3.82,4.22],["네.",4.62,5.06],["활동량을",7.92,8.8],["고강도",9.52,10.02],["활동이랑",10.02,10.52],["중강도",10.52,11.1],["활동",11.1,11.44],["그리고",11.44,11.66],["저강도",11.66,12.1],["활동",12.1,12.36],["이렇게",12.36,12.46],["세",12.46,12.68],["개로",12.68,12.88],["범주화해서",12.88,13.48],["했는데요.",13.96,14.46],["그런데",15.36,15.8],["이제",15.8,16.22],["활동량",16.22,16.78],["이렇게",16.78,17.08],["세",17.08,17.52],["개로",17.52,17.8],["활동량을",17.8,18.66],["나눠서",18.66,19.24],["했는데",19.24,19.38],["활동량에",19.38,20.08],["따른",20.08,20.46],["수면",20.46,20.88],["부족",20.88,21.14],["비율이",21.14,21.62],["일관되게",22.34,22.84],["증가하거나",22.84,23.48],["감소하는",23.48,24.38],["그런",24.38,25.06],["경향을",25.48,25.98],["찾지",25.98,26.8],["못했습니다.",26.8,27.22],["사실은",27.72,28.22],["선형으로만",28.82,29.32],["볼",29.32,29.56],["수",29.56,29.74],["없는",29.74,30.14],["데이터가",30.92,31.42],["아닌가",31.42,31.82],["하는",31.82,32.0],["분석",32.44,32.94],["결과를",34.56,35.06],["생각을",35.06,35.54],["해봤고",35.54,36.18],["그래서",36.18,36.44],["머신러닝으로",38.44,38.94],["분석을",38.94,39.5],["할",39.5,39.64],["때",39.64,39.9],["여러",40.58,41.08],["가지를",41.08,41.98],["다",41.98,42.08],["고려할",42.08,42.54],["수",42.54,42.7],["있는",42.7,42.92],["그런",42.92,43.22],["걸로",43.22,43.48],["해봐야",44.28,44.78],["되지",44.78,44.94],["않을까",44.94,45.24]],"sj":[["왜",0.0,0.52],["로지스틱",0.52,1.36],["회귀를",1.36,1.64],["베이스라인으로",1.64,2.16],["정했어요?",2.16,2.44],["AI가",3.42,3.92],["추천해줘서",3.92,4.74],["하긴",4.74,4.98],["했는데",4.98,5.24],["로지스틱",7.24,7.74],["회귀가",8.28,8.78],["이게",8.78,9.3],["사실은",9.3,9.98],["수치상으로",10.98,11.48],["보면",11.48,11.88],["회귀",12.82,13.32],["문제로도",13.32,13.9],["될",13.9,14.12],["수도",14.12,14.28],["있고",14.28,14.58],["한다고",15.6,16.1],["해서",16.1,16.4],["회귀로",17.04,17.54],["한번",17.54,17.7],["해보고",17.7,18.0],["싶어서",18.0,18.38]],"ms":[["왜죠?",0.0,0.32],["왜",0.34,0.56],["베이스라인을",0.56,1.14],["로지스틱",1.14,1.6],["회귀라고",1.6,1.86],["했죠?",1.86,2.0],["분류",3.56,4.06],["문제이니까",4.06,4.68],["수치상으로",5.34,5.84],["따졌을",5.84,6.72],["때나",6.72,7.0],["회귀로",7.0,7.6],["따졌을",7.6,8.36],["때",8.36,8.58],["가장",8.58,9.18],["적합하다고",9.76,10.26],["생각한",10.26,10.82],["게",10.82,10.96],["로지스틱",10.96,11.68],["회귀라서",11.68,12.16],["선택했습니다.",12.7,13.2],["네",14.38,14.88],["일단",14.88,15.14]],"wb":[["일단",0.56,1.06],["그러면",1.06,1.38],["랜덤",2.14,2.64],["포레스트",2.64,2.9],["원리와",2.9,3.56],["하이퍼",3.56,3.92],["파라미터",3.92,4.46],["설명해주세요.",4.46,5.02],["랜덤",5.36,5.88],["포레스트란",5.88,6.58],["여러",6.58,6.82],["개의",6.82,7.22],["결정",7.22,7.56],["트리를",7.56,7.9],["무작위로",7.9,8.56],["만들어",8.56,8.88],["예측을",8.88,9.52],["모은",9.52,9.86],["뒤",9.86,9.96],["결과를",9.96,10.52],["나타내는",10.52,11.12],["것이고요.",11.12,11.72],["하이퍼",12.5,13.02],["파라미터란",13.42,13.92],["머신러닝에",14.54,15.04],["학습하기",15.04,15.56],["전",15.56,15.8],["사람이나",15.8,16.36],["튜닝",16.36,16.8],["기구가",16.8,17.32],["미리",17.32,17.72],["정하는",17.72,18.12],["설정값입니다.",18.12,19.02]],"fa":[["원래는",0.0,0.48],["여기서",0.48,0.8],["피드백",0.8,1.22],["반영한",1.22,1.52],["게",1.52,1.54],["있다면",1.54,1.8],["원래",1.8,2.06],["저희가",2.06,2.32],["선택했던",2.32,2.88],["게",2.88,3.06],["로지스틱",3.06,3.66],["획이었는데",3.66,4.52],["선생님",5.22,5.72],["이슈?",6.64,7.14],["여기",7.88,8.26],["리듬이",8.26,8.94],["이슈에",8.94,9.32],["나온",9.32,9.58],["그걸",10.22,10.72],["봤을",10.72,11.18],["때",11.18,11.4],["네,",12.6,13.36],["이슈",13.42,13.82],["여기",16.54,17.3],["두",17.3,18.06],["번째",18.06,18.42],["보면은",18.42,19.08],["무엇을",19.08,19.72],["베이스라인으로",19.72,20.44],["소개하고",20.44,20.96],["로지스틱",21.56,22.06],["획은",22.06,22.24],["어떤",22.24,22.44],["자리를",22.44,22.68],["둘까요?",22.68,23.02],["라는",23.06,23.2],["게",23.2,23.38],["있는데",23.38,23.66],["저희도",24.48,25.24]],"fb":[["네.",0.0,0.56],["처음에",1.2,1.98],["그거를",1.98,2.2],["베이스라인",2.2,2.78],["한",2.78,2.92],["이유는",2.92,3.42],["뭐예요?",3.42,3.68],["그래서",4.09,4.48],["그냥",4.48,4.86],["베이스라인이라는",7.28,7.78],["걸",8.22,8.72],["잘",8.72,8.88],["몰라가지고",8.88,9.5],["그냥",9.5,9.66],["비교분이라고만",10.08,10.58],["생각을",10.58,10.84],["했었어서",10.84,11.42],["비교를",11.9,12.4],["하려면",12.4,12.86],["사실",13.44,13.94],["쟤도",13.94,14.54],["굉장히",14.54,14.86],["괜찮은",14.86,15.7],["비교",15.7,16.46],["대상으로",16.46,16.86],["되지",16.86,17.02],["않을까라고",17.02,17.44],["생각해서",17.44,17.78],["저걸",17.78,18.04],["했었는데",18.04,18.42],["이제",18.42,19.18],["이",19.18,20.08],["피드백을",20.08,20.7],["보고",20.7,20.9],["알아보면서",20.9,21.64],["베이스라인에",21.64,22.36],["조금",22.36,22.6],["더",22.6,22.86],["개념",22.86,23.3],["자체에",23.3,23.56],["가까운",23.56,23.94],["게",23.94,24.1],["그냥",24.1,24.96],["가장",24.96,25.38],["많이",25.38,25.58],["나온",25.58,25.84],["걸",25.84,25.96],["선택하는",25.96,26.34],["다스",26.34,26.56],["클래스라고",26.56,27.04],["생각을",27.04,27.26],["해서",27.26,27.52],["저걸로",27.52,28.4],["코드랑",28.4,28.9],["이",28.9,29.32],["내용을",29.32,29.96],["싹",29.96,30.18],["바꿨습니다.",30.18,30.84],["피드백도",31.44,31.94]],"sh":[["저희가",0.0,0.76],["랜덤",0.76,1.26],["포레스트라는",1.26,1.72],["분류를",1.72,2.1],["골랐는데",2.1,2.56],["이",2.56,3.2],["분류의",3.2,3.96],["수치상으로",3.96,4.62],["따져봤을",4.62,5.22],["때",5.22,5.42],["회기로도",6.42,6.92],["따져보고",6.92,7.64],["싶어서",7.64,7.96],["로제스트",7.96,8.64],["회의를",8.64,8.9],["골랐어요.",8.9,9.32]]};
   var txt = function (s) { return ANON ? s.replace(/서진이/g, '두근이') : s; };
 
   var css = document.createElement('style');
@@ -24,13 +22,9 @@
     '.cs.yq .cs-rec{gap:10px;justify-content:center}',
     '.yq .yqq{position:relative;display:block;padding:8px 70px 10px 18px;border-radius:16px;border:2px solid transparent;cursor:pointer;transition:background .2s,border-color .2s}',
     '.yq .yqq:hover{background:#f7f5ff;border-color:#e4defc}',
-    '.yq .yqq.yq-on{background:#fffbea;border-color:#ffd84d;box-shadow:0 10px 28px rgba(224,168,0,.18)}',
+    '.yq .yqq.yq-on{background:#fff4c2;border-color:#f5c400;box-shadow:0 0 0 2px #f5c400,0 12px 30px rgba(224,168,0,.22)}',
     '.yq .cs-rec .yqq,.yq .cs-rec .w{transition:opacity .25s,background .2s,border-color .2s,box-shadow .2s}',
     '.yq .cs-rec.yq-playing .yqq:not(.yq-on):not(.yq-done),.yq .cs-rec.yq-playing .w{opacity:.3}',
-    '.yq .yqq.yq-on .hl{background:none}',
-    '.yq .yqq.yq-on .wd,.wbone .sub .wd{color:#bdb9cc;transition:color .12s}',
-    '.yq .yqq.yq-on .wd.said,.wbone .sub .wd.said{color:var(--ink)}.yq .yqq.t.yq-on .wd.said{color:#4a4760}',
-    '.yq .yqq.yq-on .wd.now,.wbone .sub .wd.now{color:var(--ink);background:#ffd84d;border-radius:6px;box-shadow:0 0 0 4px #ffd84d}',
     '.yq .yqq .who,.yq .w .who{display:inline-block;font-size:16px;font-weight:800;padding:2px 10px;border-radius:8px;margin-bottom:3px}',
     '.yq .yqq.s .who{background:#e9f6df;color:#3d7a1c}.yq .yqq.t .who{background:#eeecff;color:var(--teacher)}.yq .w .who{background:#eef1f5;color:#57606a}',
     '.yq .yqq blockquote,.yq .w blockquote{margin:0;font-size:36px;line-height:1.36;font-weight:700;color:var(--ink);letter-spacing:-.01em;text-wrap:pretty}',
@@ -62,11 +56,9 @@
   var rec = function (kind, src, k, body, attr) { return '<div class="rec ' + kind + '"' + (attr || '') + '><header><b>' + src + '</b>' + (k ? '<span class="k">' + k + '</span>' : '') + '</header><div class="rb">' + body + '</div></div>'; };
   var pic = function (f) { return '<div class="cs-pic"><img alt="" src="assets/art/case/' + f + '"></div>'; };
   // 말한 것: 역할, 이름표, 말, 클립, 시작 줄, 끝 줄(이 줄 앞에서 멈춤 · 없으면 다음 줄)
-  // 낱말마다 감싸 둔다(재생할 때 녹음과 맞춰 한 낱말씩 밝힌다)
-  var wrapW = function (html) { return html.split(/(<[^>]+>)/).map(function (s) { return s.charAt(0) === '<' ? s : s.replace(/\S+/g, '<span class="wd">$&</span>'); }).join(''); };
   var q = function (role, label, say, k, li, to) {
     if (ANON) return '<div class="yqq ' + role + '"><span class="who">' + label + '</span><blockquote>“' + say + '”</blockquote></div>';   // ?anon 이면 녹음은 숨김
-    return '<div class="yqq ' + role + ' nonext" data-k="' + k + '" data-li="' + li + '"' + (to != null ? ' data-to="' + to + '"' : '') + '><span class="who">' + label + '</span><blockquote>' + wrapW('“' + say + '”') + '</blockquote><span class="ear">▶</span></div>';
+    return '<div class="yqq ' + role + ' nonext" data-k="' + k + '" data-li="' + li + '"' + (to != null ? ' data-to="' + to + '"' : '') + '><span class="who">' + label + '</span><blockquote>“' + say + '”</blockquote><span class="ear">▶</span></div>';
   };
   // 쓴 것(README, 녹음 없음)
   var w = function (label, say, attr) { return '<div class="w"' + (attr || '') + '><span class="who">' + label + '</span><blockquote>“' + say + '”</blockquote></div>'; };
@@ -159,7 +151,7 @@
   window.SLIDES = rest.slice(0, first).concat(CASE, rest.slice(first));
 
   // ── 그 자리에서 듣기: 인용(.yqq)은 그 말만, 화이트보드(.wbone)는 설명 전체와 자막. 다시 누르면 멈춤. 장을 넘기면 멈춤 ──
-  // 재생하는 동안 그 인용만 또렷하게(나머지는 흐리게), 녹음에 맞춰 말한 낱말은 진하게, 지금 낱말은 형광펜처럼.
+  // 재생하는 동안 지금 나오는 인용 카드를 통째로 밝게(셀 단위), 아직 안 나온 인용은 흐리게, 끝난 인용은 또렷하게.
   if (!stage || ANON) return;
   var AU = new Audio(), BLOB = {}, P = null, raf = 0;   // P: { el, k, from, to, T(낱말 시작 초) }
   // 녹음 파일이 없으면(공개 전) 재생 표시를 숨긴다
@@ -169,39 +161,6 @@
     if (!BLOB[k]) BLOB[k] = fetch('assets/case_yeppi/audio/' + k + '.m4a').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return URL.createObjectURL(b); });
     return BLOB[k];
   }
-  // 화면 낱말(toks)을 클립에서 받아 적은 낱말(CW[k] 가운데 from~to)과 글자 단위로 맞춰, 낱말마다 시작 초를 정한다
-  var norm = function (s) { return s.toLowerCase().replace(/[^0-9a-z가-힣]/g, ''); };
-  function align(toks, k, from, to) {
-    var W = (CW[k] || []).filter(function (w) { return w[1] >= from - 0.4 && w[1] < to + 0.2; });
-    var a = [], b = [], i, j;
-    toks.forEach(function (t, n) { norm(t).split('').forEach(function (c) { a.push([c, n]); }); });
-    W.forEach(function (w, n) { norm(w[0]).split('').forEach(function (c) { b.push([c, n]); }); });
-    var n = a.length, m = b.length, D = [];
-    for (i = 0; i <= n; i++) D.push(new Uint16Array(m + 1));
-    for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--) D[i][j] = a[i][0] === b[j][0] ? D[i + 1][j + 1] + 1 : Math.max(D[i + 1][j], D[i][j + 1]);
-    var T = toks.map(function () { return null; });
-    i = 0; j = 0;
-    while (i < n && j < m) {
-      if (a[i][0] === b[j][0]) { if (T[a[i][1]] == null) T[a[i][1]] = W[b[j][1]][1]; i++; j++; }
-      else if (D[i + 1][j] >= D[i][j + 1]) i++; else j++;
-    }
-    // 맞추지 못한 낱말(… 등)은 앞뒤 낱말 사이를 고르게 나눈다
-    var prev = from;
-    for (i = 0; i < T.length;) {
-      if (T[i] != null) { T[i] = Math.max(T[i], prev); prev = T[i]; i++; continue; }
-      var e = i; while (e < T.length && T[e] == null) e++;
-      var nx = e < T.length ? Math.max(T[e], prev) : to, st = (nx - prev) / (e - i + 1);
-      for (j = i; j < e; j++) T[j] = prev + st * (j - i + 1);
-      prev = T[e - 1]; i = e;
-    }
-    return T;
-  }
-  function karaoke(box, T, t) {
-    var ws = box.querySelectorAll('.wd'), c = -1;
-    for (var i = 0; i < T.length; i++) if (t + 0.06 >= T[i] && norm(ws[i].textContent)) c = i;   // 쉼표 · … 같은 조각에는 형광펜을 두지 않는다
-    if (box._c === c) return; box._c = c;
-    ws.forEach(function (w, i) { w.classList.toggle('said', i < c); w.classList.toggle('now', i === c); });
-  }
   function subIdle(el) { var s = el.querySelector('.sub'); if (s) s.innerHTML = '<span class="ear">▶</span><span class="who">' + N('김민서') + ' · 11월 16일</span>'; }
   // 한 번 누르면 그 인용부터 같은 장의 인용을 차례로 이어 재생한다(P.chain). 끝난 인용은 또렷하게 남고, 아직 안 나온 인용은 흐리게.
   function stop() {
@@ -209,8 +168,6 @@
     if (P) {
       (P.chain || [P.el]).forEach(function (el) {
         el.classList.remove('yq-on', 'yq-done'); var e = el.querySelector('.ear'); if (e) e.textContent = '▶';
-        el.querySelectorAll('.wd').forEach(function (w) { w.classList.remove('said', 'now'); });
-        var bq = el.querySelector('blockquote'); if (bq) bq._c = undefined;
       });
       var r = P.el.closest('.cs-rec'); if (r) r.classList.remove('yq-playing');
       if (P.el.classList.contains('wbone')) subIdle(P.el);
@@ -230,7 +187,7 @@
     var from = C.lines[li][3], end = to < C.lines.length ? C.lines[to][3] : C.dur + 1;
     var cont = P.ready && P.k === k && Math.abs(from - P.to) < 0.35 && !AU.paused;   // 같은 클립에서 바로 이어지면 그대로 흘려보낸다
     if (P.el && P.el !== el) { P.el.classList.remove('yq-on'); P.el.classList.add('yq-done'); var pe = P.el.querySelector('.ear'); if (pe) pe.textContent = '▶'; }
-    P.el = el; P.k = k; P.from = from; P.to = end; P.T = null;
+    P.el = el; P.k = k; P.from = from; P.to = end;
     el.classList.add('yq-on'); var e = el.querySelector('.ear'); if (e) e.textContent = '❚❚';
     if (!cont) { AU.pause(); load(k, from); }
   }
@@ -247,15 +204,8 @@
       var sub = P.el.querySelector('.sub');
       if (P.on !== on) {
         P.on = on; var l = L[on];
-        sub.innerHTML = '<span class="ear">❚❚</span><span class="who' + (l[0] === 't' ? ' t' : '') + '">' + (l[0] === 't' ? '선생님' : N(l[1])) + '</span><span class="tx">' + wrapW('“' + txt(l[2]) + '”') + '</span>';
-        sub._c = undefined;
-        P.T = align([].map.call(sub.querySelectorAll('.wd'), function (w) { return w.textContent; }), P.k, l[3], on + 1 < L.length ? L[on + 1][3] : CLIPS[P.k].dur);
+        sub.innerHTML = '<span class="ear">❚❚</span><span class="who' + (l[0] === 't' ? ' t' : '') + '">' + (l[0] === 't' ? '선생님' : N(l[1])) + '</span><span class="tx">“' + txt(l[2]) + '”</span>';
       }
-      karaoke(sub, P.T, t);
-    } else {
-      var bq = P.el.querySelector('blockquote');
-      if (!P.T) P.T = align([].map.call(bq.querySelectorAll('.wd'), function (w) { return w.textContent; }), P.k, P.from, P.to);
-      karaoke(bq, P.T, t);
     }
     raf = requestAnimationFrame(tick);
   }
@@ -265,7 +215,7 @@
     stop();
     var k = el.dataset.k, C = CLIPS[k]; if (!C) return;
     if (el.classList.contains('wbone')) {
-      P = { el: el, k: k, from: C.lines[0][3], to: C.dur + 1, on: -1, T: null, ready: false };
+      P = { el: el, k: k, from: C.lines[0][3], to: C.dur + 1, on: -1, ready: false };
       el.classList.add('yq-on'); load(k, P.from); return;
     }
     var all = [].slice.call(el.closest('.cs-rec').querySelectorAll('.yqq[data-k]'));
@@ -280,5 +230,5 @@
   });
   // 장이 바뀌면(현재 장 표시가 빠지면) 멈춘다
   new MutationObserver(function () { if (P && !P.el.closest('.slide.cur')) stop(); }).observe(stage, { subtree: true, attributes: true, attributeFilter: ['class'] });
-  window.YQ = { play: play, stop: stop, audio: AU, align: align };
+  window.YQ = { play: play, stop: stop, audio: AU };
 })();
